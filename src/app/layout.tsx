@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter, Noto_Serif_SC } from "next/font/google";
+import CursorDot from "@/components/CursorDot";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -43,7 +44,10 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${inter.variable} ${notoSerifSC.variable}`}
     >
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <CursorDot />
+        {children}
+      </body>
     </html>
   );
 }

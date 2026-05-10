@@ -26,47 +26,54 @@ export default async function EnPostPage({ params }: Props) {
   return (
     <>
       <Nav />
-      <main className="mx-auto w-full max-w-2xl px-6 pb-24" style={{ paddingTop: "120px" }}>
-        <div className="mb-12">
-          <Link
-            href="/writing/en"
-            className="text-xs uppercase tracking-[0.15em] hover:opacity-70 transition-opacity"
-            style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
-          >
-            ← English
-          </Link>
-        </div>
+      <main
+        className="mx-auto max-w-2xl px-8 pb-32"
+        style={{ paddingTop: "140px" }}
+      >
+        {/* Back */}
+        <Link
+          href="/writing"
+          className="underline-hover inline-block mb-16 text-xs uppercase tracking-[0.2em] transition-opacity duration-200 hover:opacity-100"
+          style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+        >
+          ← Writing
+        </Link>
 
         <article>
-          <header className="mb-12">
+          <header className="mb-16">
             <time
-              className="block text-xs tracking-wide mb-6"
-              style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
+              className="block text-xs uppercase tracking-[0.22em] mb-8"
+              style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
             >
-              {post.date}
+              {post.date.replace(/-/g, ".")}
             </time>
             <h1
-              className="text-5xl font-bold leading-tight mb-6 md:text-6xl"
-              style={{ fontFamily: "var(--font-playfair)", color: "#f0ede8" }}
+              className="font-bold leading-tight mb-8"
+              style={{
+                fontFamily: "var(--font-playfair)",
+                color: "#ece9e3",
+                fontSize: "clamp(2.4rem, 5vw, 4rem)",
+                lineHeight: 1.1,
+              }}
             >
               {post.title}
             </h1>
             <p
               className="text-lg leading-relaxed"
-              style={{ color: "#9a948e", fontFamily: "var(--font-inter)" }}
+              style={{ color: "#7c7870", fontFamily: "var(--font-inter)" }}
             >
               {post.excerpt}
             </p>
           </header>
 
           <div
-            className="h-px mb-12"
-            style={{ background: "rgba(240,237,232,0.09)" }}
+            className="mb-16 h-px"
+            style={{ background: "rgba(236,233,227,0.07)" }}
           />
 
           <div
             className="prose prose-lg max-w-none"
-            style={{ fontFamily: "var(--font-inter)" }}
+            style={{ fontFamily: "var(--font-inter)", lineHeight: "1.85" }}
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
         </article>

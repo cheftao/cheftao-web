@@ -1,15 +1,23 @@
 export default function Footer() {
   return (
-    <footer
-      className="mt-auto border-t py-10 text-center"
-      style={{ borderColor: "rgba(240,237,232,0.07)" }}
-    >
-      <p
-        className="text-sm tracking-widest uppercase"
-        style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
+    <footer className="px-8 py-12 md:px-14">
+      <div
+        className="flex items-center justify-between border-t pt-8"
+        style={{ borderColor: "rgba(236,233,227,0.06)" }}
       >
-        © {new Date().getFullYear()} Tao
-      </p>
+        <p
+          className="text-xs uppercase tracking-[0.22em]"
+          style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+        >
+          © {new Date().getFullYear()} Tao
+        </p>
+        <p
+          className="text-xs uppercase tracking-[0.22em]"
+          style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+        >
+          Shanghai
+        </p>
+      </div>
     </footer>
   );
 }

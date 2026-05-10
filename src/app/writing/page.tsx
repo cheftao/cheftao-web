@@ -13,28 +13,54 @@ export default function WritingPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto w-full max-w-4xl px-6 pb-24" style={{ paddingTop: "120px" }}>
-        <header className="mb-16">
+      <main style={{ paddingTop: "72px" }}>
+        {/* Page header */}
+        <div className="px-8 pt-20 pb-16 md:px-14">
           <h1
-            className="text-5xl font-bold mb-4 md:text-6xl"
-            style={{ fontFamily: "var(--font-playfair)", color: "#f0ede8" }}
+            className="text-6xl font-bold leading-none md:text-8xl"
+            style={{ fontFamily: "var(--font-playfair)", color: "#ece9e3" }}
           >
             Writing
           </h1>
-          <p className="text-base" style={{ color: "#7a7672", fontFamily: "var(--font-inter)" }}>
-            Notes in English and Chinese.
+          <p
+            className="mt-5 text-sm"
+            style={{ color: "#7c7870", fontFamily: "var(--font-inter)" }}
+          >
+            Notes in English and Chinese — on slowness, craft, and small things.
           </p>
-        </header>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-16">
-          <div>
-            <LangHeader label="English" lang="EN" href="/writing/en" />
-            <PostList posts={enPosts} lang="en" />
-          </div>
-          <div>
-            <LangHeader label="中文" lang="中" href="/writing/zh" />
-            <PostList posts={zhPosts} lang="zh" />
-          </div>
+        {/* Two-column table */}
+        <div
+          className="grid md:grid-cols-2 gap-px mx-8 md:mx-14 mb-24"
+          style={{ background: "rgba(236,233,227,0.05)" }}
+        >
+          <Column label="English" lang="EN">
+            {enPosts.map((post, i) => (
+              <TableRow
+                key={post.slug}
+                n={i + 1}
+                href={`/writing/en/${post.slug}`}
+                title={post.title}
+                date={post.date}
+                excerpt={post.excerpt}
+              />
+            ))}
+          </Column>
+
+          <Column label="中文" lang="中">
+            {zhPosts.map((post, i) => (
+              <TableRow
+                key={post.slug}
+                n={i + 1}
+                href={`/writing/zh/${encodeURIComponent(post.slug)}`}
+                title={post.title}
+                date={post.date}
+                excerpt={post.excerpt}
+                zh
+              />
+            ))}
+          </Column>
         </div>
       </main>
       <Footer />
@@ -42,62 +68,75 @@ export default function WritingPage() {
   );
 }
 
-function LangHeader({ label, lang, href }: { label: string; lang: string; href: string }) {
+function Column({ label, lang, children }: { label: string; lang: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-3 mb-8 pb-4 border-b" style={{ borderColor: "rgba(240,237,232,0.09)" }}>
-      <span
-        className="text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded"
-        style={{ color: "#c8a96e", background: "rgba(200,169,110,0.12)", fontFamily: "var(--font-inter)" }}
+    <div style={{ background: "#0c0b09" }}>
+      <div
+        className="flex items-center gap-3 px-8 py-6 border-b"
+        style={{ borderColor: "rgba(236,233,227,0.06)" }}
       >
-        {lang}
-      </span>
-      <Link
-        href={href}
-        className="font-bold tracking-wide hover:opacity-70 transition-opacity"
-        style={{ fontFamily: "var(--font-inter)", color: "#f0ede8" }}
-      >
-        {label}
-      </Link>
+        <span
+          className="text-[9px] font-bold uppercase tracking-[0.18em] px-1.5 py-0.5 rounded"
+          style={{ color: "#c8a96e", background: "rgba(200,169,110,0.1)", fontFamily: "var(--font-inter)" }}
+        >
+          {lang}
+        </span>
+        <span
+          className="text-sm font-bold tracking-wide"
+          style={{ fontFamily: "var(--font-inter)", color: "#7c7870" }}
+        >
+          {label}
+        </span>
+      </div>
+      <ul>{children}</ul>
     </div>
   );
 }
 
-function PostList({ posts, lang }: { posts: ReturnType<typeof getAllPosts>; lang: "en" | "zh" }) {
-  if (posts.length === 0) {
-    return <p className="text-sm" style={{ color: "#4e4a46" }}>No posts yet.</p>;
-  }
+function TableRow({
+  n, href, title, date, excerpt, zh,
+}: {
+  n: number; href: string; title: string; date: string; excerpt: string; zh?: boolean;
+}) {
   return (
-    <ul className="space-y-8">
-      {posts.map((post) => (
-        <li key={post.slug}>
-          <Link
-            href={`/writing/${lang}/${encodeURIComponent(post.slug)}`}
-            className="group block"
-          >
-            <time
-              className="text-xs block mb-2 tracking-wide"
-              style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
+    <li>
+      <Link
+        href={href}
+        className="group block px-8 py-7 border-b transition-colors duration-150"
+        style={{ borderColor: "rgba(236,233,227,0.05)" }}
+      >
+        <div className="flex items-baseline justify-between gap-4 mb-2">
+          <div className="flex items-baseline gap-4">
+            <span
+              className="text-xs tabular-nums"
+              style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
             >
-              {post.date}
-            </time>
+              {String(n).padStart(2, "0")}
+            </span>
             <h2
-              className="text-xl font-bold mb-2 leading-snug group-hover:opacity-70 transition-opacity duration-200"
+              className="text-lg font-bold leading-snug group-hover:opacity-60 transition-opacity duration-200"
               style={{
-                fontFamily: lang === "zh" ? "var(--font-noto-zh), var(--font-playfair)" : "var(--font-playfair)",
-                color: "#f0ede8",
+                fontFamily: zh ? "var(--font-noto-zh), var(--font-playfair)" : "var(--font-playfair)",
+                color: "#ece9e3",
               }}
             >
-              {post.title}
+              {title}
             </h2>
-            <p
-              className="text-sm leading-relaxed line-clamp-2"
-              style={{ color: "#7a7672", fontFamily: "var(--font-inter)" }}
-            >
-              {post.excerpt}
-            </p>
-          </Link>
-        </li>
-      ))}
-    </ul>
+          </div>
+          <time
+            className="text-xs tabular-nums shrink-0"
+            style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+          >
+            {date.replace(/-/g, ".")}
+          </time>
+        </div>
+        <p
+          className="text-sm leading-relaxed line-clamp-2 ml-8"
+          style={{ color: "#7c7870", fontFamily: zh ? "var(--font-noto-zh), var(--font-inter)" : "var(--font-inter)" }}
+        >
+          {excerpt}
+        </p>
+      </Link>
+    </li>
   );
 }

@@ -12,47 +12,57 @@ export default function EnglishWritingPage() {
   return (
     <>
       <Nav />
-      <main className="mx-auto w-full max-w-2xl px-6 pb-24" style={{ paddingTop: "120px" }}>
-        <div className="mb-4">
-          <Link
-            href="/writing"
-            className="text-xs uppercase tracking-[0.15em] hover:opacity-70 transition-opacity"
-            style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
-          >
-            ← Writing
-          </Link>
-        </div>
-        <header className="mb-16">
-          <h1
-            className="text-5xl font-bold mb-4"
-            style={{ fontFamily: "var(--font-playfair)", color: "#f0ede8" }}
-          >
-            English
-          </h1>
-        </header>
-
-        <ul className="space-y-14">
-          {posts.map((post) => (
+      <main
+        className="mx-auto max-w-2xl px-8 pb-32"
+        style={{ paddingTop: "140px" }}
+      >
+        <Link
+          href="/writing"
+          className="underline-hover inline-block mb-16 text-xs uppercase tracking-[0.2em]"
+          style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+        >
+          ← Writing
+        </Link>
+        <h1
+          className="text-5xl font-bold mb-16"
+          style={{ fontFamily: "var(--font-playfair)", color: "#ece9e3" }}
+        >
+          English
+        </h1>
+        <ul className="space-y-0">
+          {posts.map((post, i) => (
             <li key={post.slug}>
-              <Link href={`/writing/en/${post.slug}`} className="group block">
+              <Link
+                href={`/writing/en/${post.slug}`}
+                className="group flex items-baseline gap-6 py-7 border-b transition-colors duration-150"
+                style={{ borderColor: "rgba(236,233,227,0.06)" }}
+              >
+                <span
+                  className="text-xs tabular-nums shrink-0"
+                  style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <h2
+                    className="text-2xl font-bold leading-snug mb-2 group-hover:opacity-60 transition-opacity duration-200"
+                    style={{ fontFamily: "var(--font-playfair)", color: "#ece9e3" }}
+                  >
+                    {post.title}
+                  </h2>
+                  <p
+                    className="text-sm leading-relaxed line-clamp-2"
+                    style={{ color: "#7c7870", fontFamily: "var(--font-inter)" }}
+                  >
+                    {post.excerpt}
+                  </p>
+                </div>
                 <time
-                  className="text-xs block mb-3 tracking-wide"
-                  style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
+                  className="text-xs tabular-nums shrink-0"
+                  style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
                 >
-                  {post.date}
+                  {post.date.replace(/-/g, ".")}
                 </time>
-                <h2
-                  className="text-3xl font-bold mb-3 leading-tight group-hover:opacity-70 transition-opacity duration-200"
-                  style={{ fontFamily: "var(--font-playfair)", color: "#f0ede8" }}
-                >
-                  {post.title}
-                </h2>
-                <p
-                  className="text-base leading-relaxed"
-                  style={{ color: "#7a7672", fontFamily: "var(--font-inter)" }}
-                >
-                  {post.excerpt}
-                </p>
               </Link>
             </li>
           ))}

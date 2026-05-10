@@ -3,14 +3,14 @@
 
 @theme {
   --color-bg:       #0c0b09;
-  --color-surface:  #141310;
-  --color-surface2: #1c1a17;
-  --color-ink:      #f0ede8;
-  --color-ink-2:    #9a948e;
-  --color-ink-3:    #4e4a46;
+  --color-surface:  #111009;
+  --color-surface2: #181610;
+  --color-ink:      #ece9e3;
+  --color-ink-2:    #7c7870;
+  --color-ink-3:    #3e3c38;
   --color-gold:     #c8a96e;
   --color-gold-dim: #6b5a37;
-  --color-border:   rgba(240,237,232,0.09);
+  --color-rule:     rgba(236,233,227,0.07);
 
   --font-display: var(--font-playfair);
   --font-sans:    var(--font-inter);
@@ -20,40 +20,103 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  background-color: #0c0b09;
+  background: #0c0b09;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  cursor: none;
 }
 
 body {
-  background-color: #0c0b09;
-  color: #f0ede8;
+  background: #0c0b09;
+  color: #ece9e3;
   font-family: var(--font-inter), system-ui, sans-serif;
   min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Restore cursor on mobile/touch */
+@media (hover: none) {
+  html { cursor: auto; }
+  * { cursor: auto !important; }
 }
 
 ::selection {
-  background-color: #c8a96e;
+  background: #c8a96e;
   color: #0c0b09;
 }
 
-/* Prose overrides for dark editorial look */
+/* Film grain — the signature */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.4s steps(2) infinite;
+}
+
+@keyframes grain {
+  0%,100% { transform: translate(0,0); }
+  10%     { transform: translate(-2%,-1%); }
+  20%     { transform: translate(2%, 1%); }
+  30%     { transform: translate(-1%, 2%); }
+  40%     { transform: translate(1%,-2%); }
+  50%     { transform: translate(-2%, 1%); }
+  60%     { transform: translate(2%,-1%); }
+  70%     { transform: translate(-1%,-2%); }
+  80%     { transform: translate(1%, 2%); }
+  90%     { transform: translate(-2%, 2%); }
+}
+
+/* Smooth link underlines */
+.underline-hover {
+  position: relative;
+  text-decoration: none;
+}
+.underline-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.underline-hover:hover::after { width: 100%; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+.marquee-inner:hover { animation-play-state: paused; }
+
+/* Prose overrides */
 .prose {
-  --tw-prose-body:         #d4d0ca;
-  --tw-prose-headings:     #f0ede8;
-  --tw-prose-lead:         #9a948e;
+  --tw-prose-body:         #c4c0b8;
+  --tw-prose-headings:     #ece9e3;
+  --tw-prose-lead:         #7c7870;
   --tw-prose-links:        #c8a96e;
-  --tw-prose-bold:         #f0ede8;
-  --tw-prose-counters:     #9a948e;
-  --tw-prose-bullets:      #4e4a46;
-  --tw-prose-hr:           rgba(240,237,232,0.09);
-  --tw-prose-quotes:       #f0ede8;
+  --tw-prose-bold:         #ece9e3;
+  --tw-prose-counters:     #7c7870;
+  --tw-prose-bullets:      #3e3c38;
+  --tw-prose-hr:           rgba(236,233,227,0.07);
+  --tw-prose-quotes:       #ece9e3;
   --tw-prose-quote-borders:#c8a96e;
-  --tw-prose-captions:     #9a948e;
-  --tw-prose-code:         #f0ede8;
-  --tw-prose-pre-code:     #d4d0ca;
-  --tw-prose-pre-bg:       #141310;
-  --tw-prose-th-borders:   rgba(240,237,232,0.09);
-  --tw-prose-td-borders:   rgba(240,237,232,0.05);
+  --tw-prose-captions:     #7c7870;
+  --tw-prose-code:         #ece9e3;
+  --tw-prose-pre-bg:       #111009;
+  --tw-prose-th-borders:   rgba(236,233,227,0.07);
+  --tw-prose-td-borders:   rgba(236,233,227,0.04);
 }

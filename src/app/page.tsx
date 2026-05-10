@@ -4,244 +4,320 @@ import Footer from "@/components/Footer";
 import { getAllPosts } from "@/lib/posts";
 
 export default function Home() {
-  const recentEn = getAllPosts("en").slice(0, 2);
-  const recentZh = getAllPosts("zh").slice(0, 2);
+  const enPosts = getAllPosts("en");
+  const zhPosts = getAllPosts("zh");
 
   return (
     <>
       <Nav />
 
-      {/* Hero */}
+      {/* ── HERO ─────────────────────────────────────── */}
       <section
-        className="relative flex min-h-dvh flex-col items-center justify-center px-6 text-center"
+        className="relative flex min-h-dvh flex-col"
         style={{ paddingTop: "72px" }}
       >
+        {/* Radial glow behind name */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 60% at 50% 40%, rgba(200,169,110,0.06) 0%, transparent 70%)",
+              "radial-gradient(ellipse 60% 50% at 30% 55%, rgba(200,169,110,0.055) 0%, transparent 70%)",
           }}
         />
-        <div className="relative z-10 max-w-2xl">
-          <h1
-            className="mb-6 text-8xl font-bold leading-none tracking-tight md:text-[10rem]"
-            style={{ fontFamily: "var(--font-playfair)", color: "#f0ede8" }}
-          >
-            Tao
-          </h1>
-          <p
-            className="mb-2 text-lg tracking-[0.25em] uppercase"
-            style={{ color: "#9a948e", fontFamily: "var(--font-inter)" }}
-          >
-            Writing · Photography · Making Things
-          </p>
-          <p
-            className="mt-6 text-base leading-relaxed"
-            style={{ color: "#6a6460", fontFamily: "var(--font-inter)" }}
-          >
-            Personal notes on slowness, craft, and building small things
-            <br className="hidden sm:block" /> with people I love.
-          </p>
+
+        {/* Main hero content — asymmetric two-col */}
+        <div className="relative z-10 flex flex-1 items-end px-8 pb-0 md:px-14">
+          <div className="w-full grid grid-cols-1 gap-0 md:grid-cols-[1fr_auto] items-end pb-16 md:pb-24">
+
+            {/* Left: giant name */}
+            <div>
+              <h1
+                className="leading-none tracking-tighter select-none"
+                style={{
+                  fontFamily: "var(--font-playfair)",
+                  color: "#ece9e3",
+                  fontSize: "clamp(7rem, 22vw, 20rem)",
+                  fontWeight: 700,
+                }}
+              >
+                Tao
+              </h1>
+              <p
+                className="mt-4 text-xs uppercase tracking-[0.3em]"
+                style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+              >
+                Shanghai · {new Date().getFullYear()}
+              </p>
+            </div>
+
+            {/* Right: bio + nav hint */}
+            <div
+              className="mb-3 max-w-xs text-right hidden md:block"
+              style={{ paddingBottom: "0.35rem" }}
+            >
+              <p
+                className="text-base leading-relaxed"
+                style={{ color: "#7c7870", fontFamily: "var(--font-inter)" }}
+              >
+                Writing, photography,
+                <br />and making things
+                <br />with people I love.
+              </p>
+            </div>
+          </div>
         </div>
 
+        {/* Marquee strip */}
         <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-          style={{ color: "#3a3632" }}
+          className="relative overflow-hidden border-t border-b py-3 select-none"
+          style={{ borderColor: "rgba(236,233,227,0.07)" }}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
+          <div className="marquee-inner">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span
+                key={i}
+                className="flex items-center gap-6 px-6 text-xs uppercase tracking-[0.3em] whitespace-nowrap"
+                style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+              >
+                Writing
+                <span style={{ color: "#c8a96e", fontSize: "0.5rem" }}>◆</span>
+                Photography
+                <span style={{ color: "#c8a96e", fontSize: "0.5rem" }}>◆</span>
+                Making Things
+                <span style={{ color: "#c8a96e", fontSize: "0.5rem" }}>◆</span>
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto w-px h-24" style={{ background: "rgba(240,237,232,0.08)" }} />
+      {/* ── WRITING ──────────────────────────────────── */}
+      <section className="px-8 py-24 md:px-14">
+        <SectionLabel label="Writing" href="/writing" />
 
-      <main className="mx-auto w-full max-w-5xl px-6 pb-24 space-y-28">
-
-        {/* Writing */}
-        <section>
-          <SectionHeader href="/writing" label="Writing" />
-          <div className="mt-10 grid gap-px md:grid-cols-2" style={{ background: "rgba(240,237,232,0.07)" }}>
-            {recentEn.map((post) => (
-              <WritingCard
-                key={post.slug}
-                href={`/writing/en/${post.slug}`}
-                title={post.title}
-                date={post.date}
-                excerpt={post.excerpt}
-                lang="EN"
-              />
-            ))}
-            {recentZh.map((post) => (
-              <WritingCard
-                key={post.slug}
-                href={`/writing/zh/${encodeURIComponent(post.slug)}`}
-                title={post.title}
-                date={post.date}
-                excerpt={post.excerpt}
-                lang="中"
-              />
-            ))}
+        <div className="mt-12 grid md:grid-cols-2 gap-px" style={{ background: "rgba(236,233,227,0.05)" }}>
+          {/* English column */}
+          <div style={{ background: "#0c0b09" }}>
+            <div
+              className="px-8 pt-8 pb-4 text-xs uppercase tracking-[0.2em]"
+              style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+            >
+              English
+            </div>
+            <ul>
+              {enPosts.map((post, i) => (
+                <PostRow
+                  key={post.slug}
+                  n={i + 1}
+                  href={`/writing/en/${post.slug}`}
+                  title={post.title}
+                  date={post.date}
+                />
+              ))}
+            </ul>
           </div>
-          <div className="mt-8 text-right">
-            <ViewAll href="/writing" />
-          </div>
-        </section>
 
-        {/* Photography */}
-        <section>
-          <SectionHeader href="/photography" label="Photography" />
-          <div className="mt-10 grid grid-cols-3 gap-1 md:grid-cols-4">
-            {photoPlaceholders.map((p, i) => (
+          {/* Chinese column */}
+          <div style={{ background: "#0c0b09" }}>
+            <div
+              className="px-8 pt-8 pb-4 text-xs uppercase tracking-[0.2em]"
+              style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+            >
+              中文
+            </div>
+            <ul>
+              {zhPosts.map((post, i) => (
+                <PostRow
+                  key={post.slug}
+                  n={i + 1}
+                  href={`/writing/zh/${encodeURIComponent(post.slug)}`}
+                  title={post.title}
+                  date={post.date}
+                  zh
+                />
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-6 flex justify-end">
+          <ViewAll href="/writing" />
+        </div>
+      </section>
+
+      <Rule />
+
+      {/* ── PHOTOGRAPHY ──────────────────────────────── */}
+      <section className="py-24">
+        <div className="px-8 md:px-14 mb-12">
+          <SectionLabel label="Photography" href="/photography" />
+        </div>
+
+        {/* Horizontal scroll photo strip */}
+        <div className="overflow-x-auto scrollbar-none" style={{ cursor: "ew-resize" }}>
+          <div className="flex gap-1 px-8 md:px-14" style={{ width: "max-content" }}>
+            {photoStrip.map((p, i) => (
               <Link
                 key={i}
                 href="/photography"
-                className="aspect-square block transition-opacity duration-300 hover:opacity-70"
-                style={{ background: p.bg }}
-              />
+                className="group relative flex-shrink-0 overflow-hidden"
+                style={{ width: p.wide ? "22rem" : "14rem", height: "18rem" }}
+              >
+                <div
+                  className="absolute inset-0 transition-all duration-700 group-hover:saturate-100 saturate-0"
+                  style={{ background: p.bg }}
+                />
+                <div
+                  className="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ background: "linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 60%)" }}
+                >
+                  <span
+                    className="text-xs tracking-wide"
+                    style={{ color: "rgba(236,233,227,0.65)", fontFamily: "var(--font-inter)" }}
+                  >
+                    {p.caption}
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
-          <div className="mt-8 text-right">
-            <ViewAll href="/photography" />
-          </div>
-        </section>
+        </div>
 
-        {/* Apps */}
-        <section>
-          <SectionHeader href="/apps" label="Apps" />
-          <div className="mt-10">
-            <AppCard
-              href="/apps"
-              name="Celine's Game Land"
-              desc="A browser game hub built with my daughter — racing, math, and a leaderboard that tracks family scores."
-              tag="Family · Web"
-              color="#6c3483"
-            />
-          </div>
-        </section>
-      </main>
+        <div className="mt-6 px-8 md:px-14 flex justify-end">
+          <ViewAll href="/photography" />
+        </div>
+      </section>
+
+      <Rule />
+
+      {/* ── APPS ─────────────────────────────────────── */}
+      <section className="px-8 py-24 md:px-14">
+        <SectionLabel label="Apps" href="/apps" />
+
+        <div className="mt-12">
+          <Link
+            href="/apps"
+            className="group flex items-start gap-8 py-8 border-b transition-colors duration-200"
+            style={{ borderColor: "rgba(236,233,227,0.07)" }}
+          >
+            <div
+              className="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
+              style={{ background: "rgba(108,52,131,0.25)" }}
+            >
+              🎮
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-baseline justify-between gap-4 mb-2">
+                <h3
+                  className="text-xl font-bold group-hover:opacity-70 transition-opacity duration-200"
+                  style={{ fontFamily: "var(--font-playfair)", color: "#ece9e3" }}
+                >
+                  Celine&apos;s Game Land
+                </h3>
+                <span
+                  className="text-xs shrink-0"
+                  style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
+                >
+                  2026
+                </span>
+              </div>
+              <p
+                className="text-sm leading-relaxed"
+                style={{ color: "#7c7870", fontFamily: "var(--font-inter)" }}
+              >
+                A browser game hub built with my daughter — racing, math, and a family leaderboard.
+              </p>
+            </div>
+          </Link>
+        </div>
+
+        <div className="mt-6 flex justify-end">
+          <ViewAll href="/apps" />
+        </div>
+      </section>
 
       <Footer />
     </>
   );
 }
 
-function SectionHeader({ href, label }: { href: string; label: string }) {
+/* ── Sub-components ─────────────────────────────────── */
+
+function SectionLabel({ label, href }: { label: string; href: string }) {
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex items-center gap-4">
       <Link
         href={href}
-        className="text-xs font-bold uppercase tracking-[0.2em] transition-colors duration-200 hover:opacity-70"
+        className="text-xs uppercase tracking-[0.25em] transition-opacity duration-200 hover:opacity-60"
         style={{ color: "#c8a96e", fontFamily: "var(--font-inter)" }}
       >
         {label}
       </Link>
-      <div className="flex-1 h-px" style={{ background: "rgba(240,237,232,0.08)" }} />
+      <div className="flex-1 h-px" style={{ background: "rgba(236,233,227,0.06)" }} />
     </div>
   );
+}
+
+function Rule() {
+  return <div className="h-px mx-8 md:mx-14" style={{ background: "rgba(236,233,227,0.06)" }} />;
 }
 
 function ViewAll({ href }: { href: string }) {
   return (
     <Link
       href={href}
-      className="text-xs tracking-[0.15em] uppercase transition-colors duration-200 hover:opacity-70"
-      style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
+      className="underline-hover text-xs uppercase tracking-[0.2em] transition-opacity duration-200 hover:opacity-100"
+      style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
     >
-      View all →
+      View all
     </Link>
   );
 }
 
-function WritingCard({
-  href, title, date, excerpt, lang,
+function PostRow({
+  n, href, title, date, zh,
 }: {
-  href: string; title: string; date: string; excerpt: string; lang: string;
+  n: number; href: string; title: string; date: string; zh?: boolean;
 }) {
   return (
-    <Link
-      href={href}
-      className="group block p-8 transition-colors duration-200 hover:bg-surface2"
-      style={{ background: "#141310" }}
-    >
-      <div className="flex items-start justify-between gap-4 mb-4">
+    <li>
+      <Link
+        href={href}
+        className="group flex items-baseline gap-5 px-8 py-5 border-t transition-colors duration-150 hover:bg-surface2"
+        style={{ borderColor: "rgba(236,233,227,0.05)" }}
+      >
         <span
-          className="text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded"
-          style={{ color: "#c8a96e", background: "rgba(200,169,110,0.12)", fontFamily: "var(--font-inter)" }}
+          className="shrink-0 text-xs tabular-nums"
+          style={{ color: "#3e3c38", fontFamily: "var(--font-inter)", minWidth: "1.2rem" }}
         >
-          {lang}
+          {String(n).padStart(2, "0")}
+        </span>
+        <span
+          className="flex-1 text-base font-bold leading-snug group-hover:opacity-60 transition-opacity duration-200"
+          style={{
+            fontFamily: zh ? "var(--font-noto-zh), var(--font-playfair)" : "var(--font-playfair)",
+            color: "#ece9e3",
+          }}
+        >
+          {title}
         </span>
         <time
-          className="text-xs shrink-0"
-          style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
+          className="shrink-0 text-xs tabular-nums"
+          style={{ color: "#3e3c38", fontFamily: "var(--font-inter)" }}
         >
-          {date}
+          {date.replace(/-/g, ".")}
         </time>
-      </div>
-      <h3
-        className="mb-3 text-lg font-bold leading-snug group-hover:opacity-80 transition-opacity duration-200"
-        style={{ fontFamily: "var(--font-playfair)", color: "#f0ede8" }}
-      >
-        {title}
-      </h3>
-      <p
-        className="text-sm leading-relaxed line-clamp-3"
-        style={{ color: "#7a7672", fontFamily: "var(--font-inter)" }}
-      >
-        {excerpt}
-      </p>
-    </Link>
+      </Link>
+    </li>
   );
 }
 
-function AppCard({
-  href, name, desc, tag, color,
-}: {
-  href: string; name: string; desc: string; tag: string; color: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="group flex flex-col md:flex-row gap-8 p-8 border transition-colors duration-200 hover:border-opacity-30"
-      style={{ borderColor: "rgba(240,237,232,0.09)", background: "#141310" }}
-    >
-      <div
-        className="shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl"
-        style={{ background: color + "33" }}
-      >
-        🎮
-      </div>
-      <div>
-        <div className="flex items-baseline gap-3 mb-2">
-          <h3
-            className="text-xl font-bold"
-            style={{ fontFamily: "var(--font-playfair)", color: "#f0ede8" }}
-          >
-            {name}
-          </h3>
-          <span
-            className="text-[10px] font-bold uppercase tracking-[0.12em]"
-            style={{ color: "#4e4a46", fontFamily: "var(--font-inter)" }}
-          >
-            {tag}
-          </span>
-        </div>
-        <p className="text-sm leading-relaxed" style={{ color: "#7a7672", fontFamily: "var(--font-inter)" }}>
-          {desc}
-        </p>
-      </div>
-    </Link>
-  );
-}
-
-const photoPlaceholders = [
-  { bg: "linear-gradient(145deg,#1a1025,#0d1a2e)" },
-  { bg: "linear-gradient(145deg,#0d1a2e,#1a2510)" },
-  { bg: "linear-gradient(145deg,#2e1a0d,#1a1025)" },
-  { bg: "linear-gradient(145deg,#0d2e1a,#252010)" },
-  { bg: "linear-gradient(145deg,#1a0d2e,#2e1a0d)" },
-  { bg: "linear-gradient(145deg,#20251a,#0d1a2e)" },
-  { bg: "linear-gradient(145deg,#2e200d,#1a2510)" },
-  { bg: "linear-gradient(145deg,#0d2520,#1a0d2e)" },
+const photoStrip = [
+  { bg: "linear-gradient(160deg,#080b14 0%,#0f1628 50%,#080a12 100%)", caption: "Yunnan · 2025",    wide: true  },
+  { bg: "linear-gradient(150deg,#120b08 0%,#221508 50%,#120a05 100%)", caption: "Shanghai · 2025",  wide: false },
+  { bg: "linear-gradient(145deg,#080f0b 0%,#0d1e10 50%,#060e0a 100%)", caption: "Tokyo · 2024",     wide: false },
+  { bg: "linear-gradient(155deg,#100814 0%,#1c0e22 50%,#0d0610 100%)", caption: "Beijing · 2025",   wide: true  },
+  { bg: "linear-gradient(140deg,#080c12 0%,#0f1820 50%,#06090e 100%)", caption: "Chengdu · 2024",   wide: false },
+  { bg: "linear-gradient(150deg,#120e06 0%,#201808 50%,#100c05 100%)", caption: "Lijiang · 2025",   wide: false },
+  { bg: "linear-gradient(145deg,#060e0a 0%,#0c1c10 50%,#05100a 100%)", caption: "Hong Kong · 2024", wide: true  },
 ];
