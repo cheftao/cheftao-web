@@ -1,26 +1,59 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg:       #0c0b09;
+  --color-surface:  #141310;
+  --color-surface2: #1c1a17;
+  --color-ink:      #f0ede8;
+  --color-ink-2:    #9a948e;
+  --color-ink-3:    #4e4a46;
+  --color-gold:     #c8a96e;
+  --color-gold-dim: #6b5a37;
+  --color-border:   rgba(240,237,232,0.09);
+
+  --font-display: var(--font-playfair);
+  --font-sans:    var(--font-inter);
+  --font-zh:      var(--font-noto-zh);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #0c0b09;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0c0b09;
+  color: #f0ede8;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100dvh;
+}
+
+::selection {
+  background-color: #c8a96e;
+  color: #0c0b09;
+}
+
+/* Prose overrides for dark editorial look */
+.prose {
+  --tw-prose-body:         #d4d0ca;
+  --tw-prose-headings:     #f0ede8;
+  --tw-prose-lead:         #9a948e;
+  --tw-prose-links:        #c8a96e;
+  --tw-prose-bold:         #f0ede8;
+  --tw-prose-counters:     #9a948e;
+  --tw-prose-bullets:      #4e4a46;
+  --tw-prose-hr:           rgba(240,237,232,0.09);
+  --tw-prose-quotes:       #f0ede8;
+  --tw-prose-quote-borders:#c8a96e;
+  --tw-prose-captions:     #9a948e;
+  --tw-prose-code:         #f0ede8;
+  --tw-prose-pre-code:     #d4d0ca;
+  --tw-prose-pre-bg:       #141310;
+  --tw-prose-th-borders:   rgba(240,237,232,0.09);
+  --tw-prose-td-borders:   rgba(240,237,232,0.05);
 }
