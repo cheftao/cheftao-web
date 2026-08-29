@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = { title: "Apps" };
+export const metadata: Metadata = { title: "Projects" };
 
-export default function AppsPage() {
+export default function ProjectsPage() {
   return (
     <>
       <Nav />
@@ -16,7 +16,7 @@ export default function AppsPage() {
             className="text-6xl font-bold leading-none md:text-8xl"
             style={{ fontFamily: "var(--font-playfair)", color: "#ece9e3" }}
           >
-            Apps
+            Projects
           </h1>
           <p
             className="mt-5 text-sm"

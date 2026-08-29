@@ -190,13 +190,13 @@ export default function Home() {
 
       <Rule />
 
-      {/* ── APPS ─────────────────────────────────────── */}
+      {/* ── PROJECTS ─────────────────────────────────────── */}
       <section className="px-8 py-24 md:px-14">
-        <SectionLabel label="Apps" href="/apps" />
+        <SectionLabel label="Projects" href="/projects" />
 
         <div className="mt-12">
           <Link
-            href="/apps"
+            href="/projects"
             className="group flex items-start gap-8 py-8 border-b transition-colors duration-200"
             style={{ borderColor: "rgba(236,233,227,0.07)" }}
           >
@@ -232,7 +232,7 @@ export default function Home() {
         </div>
 
         <div className="mt-6 flex justify-end">
-          <ViewAll href="/apps" />
+          <ViewAll href="/projects" />
         </div>
       </section>
 
